@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sérum Alpin Régénérant — MAISON VALMONTÉ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/valmonte.css">
+</head>
+<body>
+  <div class="announcement-bar" data-i18n="announcement">Livraison offerte dès 85 € · Formulé et mis en flacon en Haute-Savoie</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li><a href="shop.html" data-i18n="nav_shop">Boutique</a></li>
+          <li><a href="product.html" class="active" data-i18n="nav_rituals">Rituels</a></li>
+          <li><a href="journal.html" data-i18n="nav_journal">Journal</a></li>
+          <li><a href="journal.html#boutiques" data-i18n="nav_maison">La Maison</a></li>
+        </ul>
+      </nav>
+
+      <a href="index.html" class="brand-wordmark" aria-label="Maison Valmonté Accueil">
+        <span class="brand-main">MAISON VALMONTÉ</span>
+        <span class="brand-sub">HAUTE-SAVOIE</span>
+      </a>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <span class="lang-sep">|</span>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="bag-trigger">
+          <span data-i18n="bag_label">Panier</span>
+          <span class="bag-count">(1)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="pdp-section">
+      <div class="container">
+        <div class="breadcrumb" style="margin-bottom:24px;">
+          <a href="index.html">Accueil</a><span>/</span>
+          <a href="shop.html" data-i18n="nav_shop">Boutique</a><span>/</span>
+          <span data-prod-name="serum-alpin">Sérum Alpin Régénérant</span>
+        </div>
+
+        <div class="pdp-grid">
+          <div class="pdp-gallery">
+            <div class="pdp-thumbs">
+              <button type="button" class="pdp-thumb active" data-src="assets/img/prod-serum-alpin.jpg">
+                <img src="assets/img/prod-serum-alpin.jpg" alt="Sérum Alpin flacon">
+              </button>
+              <button type="button" class="pdp-thumb" data-src="assets/img/prod-huile-cimes.jpg">
+                <img src="assets/img/prod-huile-cimes.jpg" alt="Flacon verre ambré">
+              </button>
+              <button type="button" class="pdp-thumb" data-src="assets/img/editorial-extraction.jpg">
+                <img src="assets/img/editorial-extraction.jpg" alt="Texture et application">
+              </button>
+              <button type="button" class="pdp-thumb" data-src="assets/img/hero-apothecary.jpg">
+                <img src="assets/img/hero-apothecary.jpg" alt="Rituel complet">
+              </button>
+            </div>
+            <div class="pdp-main-img">
+              <img id="pdp-main-photo" src="assets/img/prod-serum-alpin.jpg" alt="Sérum Alpin Régénérant — Maison Valmonté">
+            </div>
+          </div>
+
+          <div class="pdp-info">
+            <span class="eyebrow" data-i18n="pdp_eyebrow">Sérum Visage · Haute-Savoie</span>
+            <h1 class="pdp-title" data-prod-name="serum-alpin">Sérum Alpin Régénérant</h1>
+            <div class="pdp-price-row">
+              <span class="pdp-price" id="pdp-live-price" data-price-eur="94">94 €</span>
+              <span class="pdp-stock" data-i18n="pdp_stock">En stock · Expédié sous 24 h</span>
+            </div>
+
+            <p class="pdp-desc" data-i18n="pdp_desc">Un sérum huileux d’une finesse exceptionnelle, concentré en édelweiss biologique des Alpes et en baies d’argousier pressées à froid. Il restaure la barrière lipidique, apaise les peaux exposées au froid et révèle un éclat calme et durable.</p>
+
+            <div class="pdp-notes-list">
+              <span class="note-pill">Édelweiss Bio</span>
+              <span class="note-pill">Argousier du Valais</span>
+              <span class="note-pill">Squalane d’Olive</span>
+              <span class="note-pill">Verre Ambré UV</span>
+            </div>
+
+            <span class="vol-label" data-i18n="pdp_vol_label">Choisir le format</span>
+            <div class="vol-options">
+              <button type="button" class="vol-btn" data-vol="30 ml" data-price="62">
+                <span>30 ml</span><span data-price-eur="62">62 €</span>
+              </button>
+              <button type="button" class="vol-btn active" data-vol="50 ml" data-price="94">
+                <span>50 ml</span><span data-price-eur="94">94 €</span>
+              </button>
+            </div>
+
+            <div class="pdp-buy-row">
+              <div class="qty-box">
+                <button type="button" id="pdp-qty-dec" aria-label="Diminuer">−</button>
+                <span id="pdp-qty-val">1</span>
+                <button type="button" id="pdp-qty-inc" aria-label="Augmenter">+</button>
+              </div>
+              <button type="button" class="btn btn-primary" id="pdp-add-btn" data-i18n="pdp_add">Ajouter au panier</button>
+            </div>
+
+            <div class="accordion-list">
+              <div class="accordion-item open">
+                <button type="button" class="accordion-trigger">
+                  <span data-i18n="acc_1_t">Ingrédients Clés & Origine</span>
+                  <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-panel">
+                  <p data-i18n="acc_1_p">Extrait d’Édelweiss bio (Haute-Savoie), huile de baies d’Argousier pressée à froid (Valais), squalane d’olive et vitamine E naturelle. 99,6 % d’origine naturelle, vegan et sans parfum de synthèse.</p>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger">
+                  <span data-i18n="acc_2_t">Rituel d’Application</span>
+                  <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-panel">
+                  <p data-i18n="acc_2_p">Matin et soir, chauffez trois à quatre gouttes au creux des paumes puis appliquez par pressions lentes sur peau légèrement humide après la Brume des Glaciers.</p>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger">
+                  <span data-i18n="acc_3_t">Livraison, Échantillons & Retours</span>
+                  <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-panel">
+                  <p data-i18n="acc_3_p">Livraison Colissimo neutre en carbone offerte dès 85 €. Deux fioles d’échantillons glissées dans chaque commande. Retours gratuits sous 30 jours.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--parchment">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Synergie Botanique</span>
+            <h2 data-i18n="pair_title">Compléter le Rituel</h2>
+          </div>
+          <a href="shop.html" class="text-link" data-i18n="sig_view_all">Voir toute la boutique</a>
+        </div>
+        <div class="product-grid product-grid--3">
+          <article class="product-card" data-product-cat="visage">
+            <div class="product-media">
+              <a href="product.html">
+                <img src="assets/img/prod-brume-glacier.jpg" alt="Brume des Glaciers" loading="lazy">
+              </a>
+              
+              <button type="button" class="product-quick-add" data-quick-add="brume-glacier" data-i18n="quick_add">+ Ajouter au panier</button>
+            </div>
+            <div class="product-meta">
+              <a href="product.html" class="product-name" data-prod-name="brume-glacier">Brume des Glaciers</a>
+              <span class="product-price" data-price-eur="52">52 €</span>
+            </div>
+            <p class="product-notes" data-prod-notes="brume-glacier">Eau Thermale · Mélisse Sauvage</p>
+            <span class="product-vol">100 ml</span>
+          </article>
+          <article class="product-card" data-product-cat="visage">
+            <div class="product-media">
+              <a href="product.html">
+                <img src="assets/img/prod-creme-edelweiss.jpg" alt="Crème Édelweiss Velours" loading="lazy">
+              </a>
+              
+              <button type="button" class="product-quick-add" data-quick-add="creme-edelweiss" data-i18n="quick_add">+ Ajouter au panier</button>
+            </div>
+            <div class="product-meta">
+              <a href="product.html" class="product-name" data-prod-name="creme-edelweiss">Crème Édelweiss Velours</a>
+              <span class="product-price" data-price-eur="115">115 €</span>
+            </div>
+            <p class="product-notes" data-prod-notes="creme-edelweiss">Gentiane Jaune · Beurre de Karité</p>
+            <span class="product-vol">50 ml</span>
+          </article>
+          <article class="product-card" data-product-cat="corps">
+            <div class="product-media">
+              <a href="product.html">
+                <img src="assets/img/prod-huile-cimes.jpg" alt="Huile Sèche des Cimes" loading="lazy">
+              </a>
+              
+              <button type="button" class="product-quick-add" data-quick-add="huile-cimes" data-i18n="quick_add">+ Ajouter au panier</button>
+            </div>
+            <div class="product-meta">
+              <a href="product.html" class="product-name" data-prod-name="huile-cimes">Huile Sèche des Cimes</a>
+              <span class="product-price" data-price-eur="68">68 €</span>
+            </div>
+            <p class="product-notes" data-prod-notes="huile-cimes">Pin Cembro · Arnica des Montagnes</p>
+            <span class="product-vol">50 ml</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="footer-brand">MAISON VALMONTÉ</span>
+          <p style="font-size:13.5px;line-height:1.7;max-width:300px;" data-i18n="footer_desc">Apothicaire botanique fondé en Haute-Savoie. Des soins sobres, sensoriels et durables, formulés en petites séries.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_1">Boutique</h4>
+          <ul>
+            <li><a href="shop.html" data-i18n="tab_serums">Sérums</a></li>
+            <li><a href="shop.html" data-i18n="tab_visage">Soins Visage</a></li>
+            <li><a href="shop.html" data-i18n="tab_corps">Corps</a></li>
+            <li><a href="shop.html" data-i18n="tab_coffrets">Coffrets</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_2">La Maison</h4>
+          <ul>
+            <li><a href="journal.html">Haute-Savoie</a></li>
+            <li><a href="journal.html#essais" data-i18n="nav_journal">Journal</a></li>
+            <li><a href="journal.html#boutiques">Annecy · 14 Rue Royale</a></li>
+            <li><a href="journal.html#boutiques">Paris · 28 Rue des Francs-Bourgeois</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_3">Lettre Botanique</h4>
+          <p style="font-size:13.5px;line-height:1.65;" data-i18n="footer_news_p">Recevez nos carnets de récolte saisonniers et invitations aux comptoirs d’Annecy et Paris.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); this.reset();">
+            <input type="email" placeholder="votre@email.fr" aria-label="Email">
+            <button type="submit" data-i18n="footer_news_btn">S’inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Maison Valmonté · Annecy-le-Vieux, Haute-Savoie</span>
+        <span>FR / EN · WordPress + WooCommerce · Optimized with WP Turbo Edge Perf</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="bag-drawer" id="bag-drawer" aria-label="Panier">
+    <div class="bag-header">
+      <h3 data-i18n="bag_title">Votre Panier</h3>
+      <button type="button" class="bag-close" id="bag-close" aria-label="Fermer">×</button>
+    </div>
+    <div class="bag-shipping" data-i18n="bag_free_ok">Livraison offerte débloquée — 2 échantillons botaniques inclus.</div>
+    <div class="bag-items" id="bag-items"></div>
+    <div class="bag-footer">
+      <div class="bag-subtotal">
+        <span data-i18n="bag_subtotal">Sous-total</span>
+        <span id="bag-subtotal-val">94 €</span>
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;" data-i18n="bag_checkout">Passer la commande</button>
+    </div>
+  </aside>
+
+  <script src="assets/js/valmonte.js"></script>
+</body>
+</html>

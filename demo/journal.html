@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Maison & Le Journal — MAISON VALMONTÉ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/valmonte.css">
+</head>
+<body>
+  <div class="announcement-bar" data-i18n="announcement">Livraison offerte dès 85 € · Formulé et mis en flacon en Haute-Savoie</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li><a href="shop.html" data-i18n="nav_shop">Boutique</a></li>
+          <li><a href="product.html" data-i18n="nav_rituals">Rituels</a></li>
+          <li><a href="journal.html" class="active" data-i18n="nav_journal">Journal</a></li>
+          <li><a href="journal.html#boutiques" data-i18n="nav_maison">La Maison</a></li>
+        </ul>
+      </nav>
+
+      <a href="index.html" class="brand-wordmark" aria-label="Maison Valmonté Accueil">
+        <span class="brand-main">MAISON VALMONTÉ</span>
+        <span class="brand-sub">HAUTE-SAVOIE</span>
+      </a>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <span class="lang-sep">|</span>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="bag-trigger">
+          <span data-i18n="bag_label">Panier</span>
+          <span class="bag-count">(1)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="journal-hero">
+      <img src="assets/img/editorial-alps.jpg" alt="Massifs de Haute-Savoie — Terroir Maison Valmonté">
+      <div class="journal-hero-scrim"></div>
+      <div class="journal-hero-content">
+        <span class="eyebrow eyebrow--light">Haute-Savoie · Depuis 2019</span>
+        <h1 data-i18n="journal_hero_t">La Maison & Le Journal</h1>
+        <p data-i18n="journal_hero_p">Récits de cueillette en Haute-Savoie, savoir-faire d’extraction lente et architecture de nos comptoirs.</p>
+      </div>
+    </section>
+
+    <section class="section" id="essais">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-i18n="journal_eyebrow">Le Journal Botanique</span>
+            <h2 data-i18n="journal_title">Carnets de Haute-Savoie</h2>
+          </div>
+          <a href="shop.html" class="text-link" data-i18n="sig_view_all">Voir toute la boutique</a>
+        </div>
+
+        <div class="essays-grid">
+          <article class="essay-card">
+            <div class="essay-media">
+              <img src="assets/img/editorial-botanical.jpg" alt="Récolte botanique en altitude">
+            </div>
+            <span class="essay-meta">Terroir · 4 min de lecture</span>
+            <h3>L’Édelweiss des Aravis : cultiver la résilience à 1 800 mètres</h3>
+            <p>Comment le rayonnement solaire intense et les nuits glaciales de Haute-Savoie concentrent l’acide léontopodique au cœur de chaque fleur.</p>
+            <a href="product.html" class="text-link">Découvrir le Sérum</a>
+          </article>
+
+          <article class="essay-card">
+            <div class="essay-media">
+              <img src="assets/img/editorial-extraction.jpg" alt="Macération lente à froid">
+            </div>
+            <span class="essay-meta">Laboratoire · 5 min de lecture</span>
+            <h3>Vingt-huit jours sans chaleur : l’art de la macération lente</h3>
+            <p>Dans nos cuves en verre d’Annecy-le-Vieux, le temps remplace les solvants. Rencontre avec Claire Delacroix, notre formulatrice en chef.</p>
+            <a href="shop.html" class="text-link">Explorer les huiles</a>
+          </article>
+
+          <article class="essay-card">
+            <div class="essay-media">
+              <img src="assets/img/hero-apothecary.jpg" alt="Flaconnage verre ambré rechargeable">
+            </div>
+            <span class="essay-meta">Durabilité · 3 min de lecture</span>
+            <h3>Le verre ambré et nos fontaines de recharge en boutique</h3>
+            <p>Pourquoi nous refusons les étuis plastifiés et comment nos comptoirs d’Annecy et du Marais rechargent vos flacons à l’infini.</p>
+            <a href="#boutiques" class="text-link">Nos comptoirs</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--parchment" id="boutiques">
+      <div class="container">
+        <div class="boutiques-grid">
+          <div class="boutique-photo">
+            <img src="assets/img/editorial-boutique.jpg" alt="Comptoir Maison Valmonté — Pierre calcaire et chêne brossé">
+          </div>
+          <div>
+            <span class="eyebrow" data-i18n="boutiques_eyebrow">Nos Comptoirs</span>
+            <h2 style="font-family:var(--serif);font-size:36px;font-weight:400;color:var(--olive);margin-bottom:24px;" data-i18n="boutiques_title">Rencontrer la Maison</h2>
+
+            <div class="boutique-card">
+              <h3>Annecy — Comptoir Historique</h3>
+              <p>14 Rue Royale, 74000 Annecy, France<br>Mardi – Samedi · 10h00 – 19h00 · Fontaines de recharge & diagnostics peau.</p>
+            </div>
+            <div class="boutique-card">
+              <h3>Paris — Le Marais</h3>
+              <p>28 Rue des Francs-Bourgeois, 75003 Paris, France<br>Lundi – Dimanche · 10h30 – 19h30 · Consultations botaniques privées.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="footer-brand">MAISON VALMONTÉ</span>
+          <p style="font-size:13.5px;line-height:1.7;max-width:300px;" data-i18n="footer_desc">Apothicaire botanique fondé en Haute-Savoie. Des soins sobres, sensoriels et durables, formulés en petites séries.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_1">Boutique</h4>
+          <ul>
+            <li><a href="shop.html" data-i18n="tab_serums">Sérums</a></li>
+            <li><a href="shop.html" data-i18n="tab_visage">Soins Visage</a></li>
+            <li><a href="shop.html" data-i18n="tab_corps">Corps</a></li>
+            <li><a href="shop.html" data-i18n="tab_coffrets">Coffrets</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_2">La Maison</h4>
+          <ul>
+            <li><a href="journal.html">Haute-Savoie</a></li>
+            <li><a href="journal.html#essais" data-i18n="nav_journal">Journal</a></li>
+            <li><a href="journal.html#boutiques">Annecy · 14 Rue Royale</a></li>
+            <li><a href="journal.html#boutiques">Paris · 28 Rue des Francs-Bourgeois</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_3">Lettre Botanique</h4>
+          <p style="font-size:13.5px;line-height:1.65;" data-i18n="footer_news_p">Recevez nos carnets de récolte saisonniers et invitations aux comptoirs d’Annecy et Paris.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); this.reset();">
+            <input type="email" placeholder="votre@email.fr" aria-label="Email">
+            <button type="submit" data-i18n="footer_news_btn">S’inscrire</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Maison Valmonté · Annecy-le-Vieux, Haute-Savoie</span>
+        <span>FR / EN · WordPress + WooCommerce · Optimized with WP Turbo Edge Perf</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="bag-drawer" id="bag-drawer" aria-label="Panier">
+    <div class="bag-header">
+      <h3 data-i18n="bag_title">Votre Panier</h3>
+      <button type="button" class="bag-close" id="bag-close" aria-label="Fermer">×</button>
+    </div>
+    <div class="bag-shipping" data-i18n="bag_free_ok">Livraison offerte débloquée — 2 échantillons botaniques inclus.</div>
+    <div class="bag-items" id="bag-items"></div>
+    <div class="bag-footer">
+      <div class="bag-subtotal">
+        <span data-i18n="bag_subtotal">Sous-total</span>
+        <span id="bag-subtotal-val">94 €</span>
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;" data-i18n="bag_checkout">Passer la commande</button>
+    </div>
+  </aside>
+
+  <script src="assets/js/valmonte.js"></script>
+</body>
+</html>

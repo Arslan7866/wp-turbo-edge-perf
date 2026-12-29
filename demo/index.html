@@ -3,249 +3,323 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Apothicaire Botanique — MAISON VALMONTÉ</title>
+  <title>Maison Valmonté — Apothicaire Botanique · Haute-Savoie</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/valmonte.css">
 </head>
 <body>
-  <div class="announcement-bar" data-i18n="announcement">Livraison offerte dès 85 € · Formulé et mis en flacon en Haute-Savoie</div>
-
+  <div class="announce-bar">
+    <span class="announce-dot"></span>
+    <span data-i18n="announce">Livraison offerte dès 85 € · Formulé à froid en Haute-Savoie · Flacons verre ambré rechargeables</span>
+    <span class="announce-dot"></span>
+  </div>
   <header class="site-header">
     <div class="container header-inner">
-      <nav aria-label="Navigation principale">
-        <ul class="nav-links">
-          <li><a href="shop.html" data-i18n="nav_shop">Boutique</a></li>
-          <li><a href="product.html" data-i18n="nav_rituals">Rituels</a></li>
-          <li><a href="journal.html" data-i18n="nav_journal">Journal</a></li>
-          <li><a href="journal.html#boutiques" data-i18n="nav_maison">La Maison</a></li>
-        </ul>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="active" data-i18n="nav_home">Accueil</a>
+        <a href="shop.html" class="" data-i18n="nav_shop">Boutique</a>
+        <a href="product.html" class="" data-i18n="nav_pdp">Sérum Alpin</a>
+        <a href="journal.html" class="" data-i18n="nav_journal">Journal</a>
       </nav>
-
-      <a href="index.html" class="brand-wordmark" aria-label="Maison Valmonté Accueil">
-        <span class="brand-main">MAISON VALMONTÉ</span>
+      <a href="index.html" class="brand-crest" aria-label="Maison Valmonté Haute-Savoie">
+        <span class="brand-name">MAISON VALMONTÉ</span>
         <span class="brand-sub">HAUTE-SAVOIE</span>
       </a>
-
       <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Language switcher">
+        <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="fr">FR</button>
-          <span class="lang-sep">|</span>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
-        <button type="button" class="bag-trigger">
+        <button type="button" class="bag-trigger" data-open-bag>
           <span data-i18n="bag_label">Panier</span>
-          <span class="bag-count">(1)</span>
+          <span class="bag-count">2</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
-
-    <section class="hero">
-      <div class="hero-media">
-        <img src="assets/img/hero-apothecary.jpg" alt="Maison Valmonté Haute-Savoie Botanical Apothecary Collection">
-      </div>
-      <div class="hero-scrim"></div>
-      <div class="container">
-        <div class="hero-content">
-          <span class="eyebrow eyebrow--light" data-i18n="hero_eyebrow">Apothicaire Botanique · Haute-Savoie</span>
-          <h1 class="hero-title"><span data-i18n="hero_title_1">L’Apothicaire</span> <em data-i18n="hero_title_em">des Cimes.</em></h1>
-          <p class="hero-lead" data-i18n="hero_lead">Soins botaniques formulés à froid à partir de plantes alpines récoltées à la main en Haute-Savoie. Flaconnés en verre ambré rechargeable.</p>
-          <div class="hero-cta-row">
-            <a href="shop.html" class="btn btn-linen" data-i18n="hero_cta_primary">Découvrir la Collection</a>
-            <a href="product.html" class="btn btn-outline-light" data-i18n="hero_cta_secondary">Explorer le Sérum Alpin</a>
+  <section class="hero-block">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="hero-pill" data-i18n="hero_pill">Récolte d’Altitude · Haute-Savoie</span>
+        <h1 class="hero-title"><span data-i18n="hero_t1">L’Apothicaire</span><br><em data-i18n="hero_em">des Cimes.</em></h1>
+        <p class="hero-lead" data-i18n="hero_lead">Soins botaniques pressés à froid à partir de plantes alpines cueillies à la main en Haute-Savoie. Flaconnés en petites séries numérotées.</p>
+        <div class="hero-actions">
+          <a href="shop.html" class="btn btn-terracotta" data-i18n="hero_cta1">Découvrir la Boutique</a>
+          <a href="product.html" class="btn btn-outline-cream" data-i18n="hero_cta2">Explorer le Sérum Alpin</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <strong>100 %</strong>
+            <span data-i18n="m1">Origine naturelle</span>
+          </div>
+          <div class="hero-metric">
+            <strong>28 Jours</strong>
+            <span data-i18n="m2">Macération lente</span>
+          </div>
+          <div class="hero-metric">
+            <strong>1 650 m</strong>
+            <span data-i18n="m3">Ateliers Annecy &amp; Paris</span>
           </div>
         </div>
       </div>
-      <div class="hero-meta-strip">
-        <span data-i18n="hero_meta_1">100 % Origine Naturelle</span>
-        <span data-i18n="hero_meta_2">Macération 28 Jours</span>
-        <span data-i18n="hero_meta_3">Annecy · Paris</span>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
+      <div class="hero-visual">
+        <div class="hero-photo-frame">
+          <img src="assets/img/hero-apothecary.jpg" alt="Maison Valmonté — Apothicaire Botanique">
+        </div>
+        <a href="product.html" class="hero-floating-card">
+          <img src="assets/img/prod-serum-alpin.jpg" alt="Sérum Alpin Régénérant">
           <div>
-            <span class="eyebrow" data-i18n="sig_eyebrow">Collection Signature</span>
-            <h2 data-i18n="sig_title">Quatre essentiels d’altitude</h2>
-            <p data-i18n="sig_desc">Chaque formulation associe des extraits alpins pressés à froid à des textures sensorielles d’une pureté remarquable.</p>
+            <div class="fc-tag">Bestseller · Lot #042</div>
+            <div class="fc-title">Sérum Alpin Régénérant</div>
+            <div class="fc-price">50 ml · 94 €</div>
           </div>
-          <a href="shop.html" class="text-link" data-i18n="sig_view_all">Voir toute la boutique</a>
-        </div>
+        </a>
+      </div>
+    </div>
+  </section>
 
-        <div class="product-grid">
-          <article class="product-card" data-product-cat="serums">
-            <div class="product-media">
-              <a href="product.html">
-                <img src="assets/img/prod-serum-alpin.jpg" alt="Sérum Alpin Régénérant" loading="lazy">
-              </a>
-              <span class="product-badge">Signature</span>
-              <button type="button" class="product-quick-add" data-quick-add="serum-alpin" data-i18n="quick_add">+ Ajouter au panier</button>
-            </div>
-            <div class="product-meta">
-              <a href="product.html" class="product-name" data-prod-name="serum-alpin">Sérum Alpin Régénérant</a>
-              <span class="product-price" data-price-eur="94">94 €</span>
-            </div>
-            <p class="product-notes" data-prod-notes="serum-alpin">Édelweiss Bio · Argousier</p>
-            <span class="product-vol">50 ml</span>
-          </article>
-          <article class="product-card" data-product-cat="corps">
-            <div class="product-media">
-              <a href="product.html">
-                <img src="assets/img/prod-huile-cimes.jpg" alt="Huile Sèche des Cimes" loading="lazy">
-              </a>
-              
-              <button type="button" class="product-quick-add" data-quick-add="huile-cimes" data-i18n="quick_add">+ Ajouter au panier</button>
-            </div>
-            <div class="product-meta">
-              <a href="product.html" class="product-name" data-prod-name="huile-cimes">Huile Sèche des Cimes</a>
-              <span class="product-price" data-price-eur="68">68 €</span>
-            </div>
-            <p class="product-notes" data-prod-notes="huile-cimes">Pin Cembro · Arnica des Montagnes</p>
-            <span class="product-vol">50 ml</span>
-          </article>
-          <article class="product-card" data-product-cat="visage">
-            <div class="product-media">
-              <a href="product.html">
-                <img src="assets/img/prod-creme-edelweiss.jpg" alt="Crème Édelweiss Velours" loading="lazy">
-              </a>
-              <span class="product-badge">Nouveau</span>
-              <button type="button" class="product-quick-add" data-quick-add="creme-edelweiss" data-i18n="quick_add">+ Ajouter au panier</button>
-            </div>
-            <div class="product-meta">
-              <a href="product.html" class="product-name" data-prod-name="creme-edelweiss">Crème Édelweiss Velours</a>
-              <span class="product-price" data-price-eur="115">115 €</span>
-            </div>
-            <p class="product-notes" data-prod-notes="creme-edelweiss">Gentiane Jaune · Beurre de Karité</p>
-            <span class="product-vol">50 ml</span>
-          </article>
-          <article class="product-card" data-product-cat="visage">
-            <div class="product-media">
-              <a href="product.html">
-                <img src="assets/img/prod-brume-glacier.jpg" alt="Brume des Glaciers" loading="lazy">
-              </a>
-              
-              <button type="button" class="product-quick-add" data-quick-add="brume-glacier" data-i18n="quick_add">+ Ajouter au panier</button>
-            </div>
-            <div class="product-meta">
-              <a href="product.html" class="product-name" data-prod-name="brume-glacier">Brume des Glaciers</a>
-              <span class="product-price" data-price-eur="52">52 €</span>
-            </div>
-            <p class="product-notes" data-prod-notes="brume-glacier">Eau Thermale · Mélisse Sauvage</p>
-            <span class="product-vol">100 ml</span>
-          </article>
+  <section class="band-clay" id="signature">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-i18n="sig_eyebrow">Collection Signature</span>
+          <h2 class="section-title"><span data-i18n="sig_title">Quatre essentiels</span> <em data-i18n="sig_em">d’altitude</em></h2>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:14px;">
+          <p class="section-desc" data-i18n="sig_desc">Des formulations concentrées en actifs alpins bruts, conçues pour apaiser, réparer et illuminer durablement.</p>
+          <a href="shop.html" class="btn btn-outline-forest" data-i18n="sig_all">Voir les 8 soins</a>
         </div>
       </div>
-    </section>
-
-    <section class="story-band">
-      <div class="story-grid">
-        <div class="story-media">
-          <img src="assets/img/editorial-extraction.jpg" alt="Extraction lente en laboratoire Haute-Savoie">
-        </div>
-        <div class="story-body">
-          <span class="eyebrow eyebrow--light" data-i18n="story_eyebrow">Notre Savoir-Faire</span>
-          <h2><span data-i18n="story_title_1">Macération lente à</span> <em data-i18n="story_title_em">1 650 mètres</em> <span data-i18n="story_title_2">d’altitude.</span></h2>
-          <p data-i18n="story_p">Dans notre laboratoire d’Annecy-le-Vieux, chaque fleur d’édelweiss, aiguille de pin cembro et racine de gentiane macère lentement durant vingt-huit jours sans chauffage excessif, préservant l’intégralité des actifs antioxydants.</p>
-          <div class="story-facts">
-            <div class="story-fact"><strong>99,6 %</strong><span data-i18n="fact_1_label">Ingrédients naturels</span></div>
-            <div class="story-fact"><strong>28 j</strong><span data-i18n="fact_2_label">Jours de macération</span></div>
-            <div class="story-fact"><strong>100 %</strong><span data-i18n="fact_3_label">Verre rechargeable</span></div>
+      <div class="product-grid">
+        <article class="product-card">
+          <a href="product.html" class="product-media">
+            <img src="assets/img/prod-serum-alpin.jpg" alt="Sérum Alpin Régénérant">
+            <span class="product-badge badge-terra">Bestseller</span>
+          </a>
+          <div class="product-body">
+            <div class="product-notes">Édelweiss Bio · Argousier</div>
+            <h3 class="product-name"><a href="product.html">Sérum Alpin Régénérant</a></h3>
+            <div class="product-meta">
+              <span class="product-vol">50 ml · Verre ambré</span>
+              <span class="product-price">94 €</span>
+            </div>
+            <button type="button" class="quick-add-btn" data-add-id="serum-alpin" data-i18n="quick_add">+ Ajouter au panier</button>
           </div>
-          <div>
-            <a href="journal.html" class="btn btn-linen" data-i18n="story_cta">Lire notre histoire</a>
+        </article>
+        <article class="product-card">
+          <a href="product.html" class="product-media">
+            <img src="assets/img/prod-creme-edelweiss.jpg" alt="Crème Édelweiss Velours">
+            <span class="product-badge">Soin Visage</span>
+          </a>
+          <div class="product-body">
+            <div class="product-notes">Gentiane Jaune · Karité Brut</div>
+            <h3 class="product-name"><a href="product.html">Crème Édelweiss Velours</a></h3>
+            <div class="product-meta">
+              <span class="product-vol">50 ml · Pot rechargeable</span>
+              <span class="product-price">115 €</span>
+            </div>
+            <button type="button" class="quick-add-btn" data-add-id="creme-edelweiss" data-i18n="quick_add">+ Ajouter au panier</button>
           </div>
-        </div>
+        </article>
+        <article class="product-card">
+          <a href="product.html" class="product-media">
+            <img src="assets/img/prod-huile-cimes.jpg" alt="Huile Sèche des Cimes">
+            <span class="product-badge">Corps &amp; Bain</span>
+          </a>
+          <div class="product-body">
+            <div class="product-notes">Pin Cembro · Arnica Alpin</div>
+            <h3 class="product-name"><a href="product.html">Huile Sèche des Cimes</a></h3>
+            <div class="product-meta">
+              <span class="product-vol">50 ml · Pressée à froid</span>
+              <span class="product-price">68 €</span>
+            </div>
+            <button type="button" class="quick-add-btn" data-add-id="huile-cimes" data-i18n="quick_add">+ Ajouter au panier</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <a href="product.html" class="product-media">
+            <img src="assets/img/prod-brume-glacier.jpg" alt="Brume des Glaciers">
+            <span class="product-badge badge-terra">Nouveau</span>
+          </a>
+          <div class="product-body">
+            <div class="product-notes">Eau Thermale · Mélisse</div>
+            <h3 class="product-name"><a href="product.html">Brume des Glaciers</a></h3>
+            <div class="product-meta">
+              <span class="product-vol">100 ml · Micro-brume</span>
+              <span class="product-price">52 €</span>
+            </div>
+            <button type="button" class="quick-add-btn" data-add-id="brume-glacier" data-i18n="quick_add">+ Ajouter au panier</button>
+          </div>
+        </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section section--parchment">
-      <div class="container">
-        <div class="pillars-grid">
-          <div class="pillar">
-            <span class="pillar-num">01.</span>
-            <h3 data-i18n="pillar_1_t">Cueillette Raisonnée</h3>
-            <p data-i18n="pillar_1_p">Nos plantes sont récoltées à la main entre juin et septembre auprès de producteurs biologiques de Haute-Savoie et du Valais.</p>
+  <section class="band-forest" id="story">
+    <div class="container story-grid">
+      <div class="story-collage">
+        <div class="story-img-main">
+          <img src="assets/img/editorial-extraction.jpg" alt="Extraction botanique lente à Annecy">
+        </div>
+        <div class="story-side-col">
+          <div class="story-img-side">
+            <img src="assets/img/editorial-botanical.jpg" alt="Plantes alpines récoltées en Haute-Savoie">
           </div>
-          <div class="pillar">
-            <span class="pillar-num">02.</span>
-            <h3 data-i18n="pillar_2_t">Verre Ambré Protecteur</h3>
-            <p data-i18n="pillar_2_p">Chaque flacon filtre naturellement les rayons UV pour préserver la vitalité des huiles végétales sans conservateurs synthétiques.</p>
-          </div>
-          <div class="pillar">
-            <span class="pillar-num">03.</span>
-            <h3 data-i18n="pillar_3_t">Petites Séries Numérotées</h3>
-            <p data-i18n="pillar_3_p">Nous produisons par lots de 400 unités afin de garantir une fraîcheur irréprochable de la récolte jusqu’à votre salle de bain.</p>
+          <div class="story-ochre-note">
+            <strong>400</strong>
+            <span>Flacons maximum par lot numéroté afin de garantir une fraîcheur absolue de la cueillette au flacon.</span>
           </div>
         </div>
       </div>
-    </section>
+      <div class="story-content">
+        <span class="eyebrow eyebrow-ochre" data-i18n="story_eyebrow">Extraction Botanique</span>
+        <h2 class="section-title"><span data-i18n="story_t1">Macération lente à</span> <em data-i18n="story_em">1 650 mètres</em> <span data-i18n="story_t2">d’altitude.</span></h2>
+        <p class="story-text" data-i18n="story_p">Dans notre laboratoire d’Annecy-le-Vieux, fleurs d’édelweiss, aiguilles de pin cembro et baies d’argousier macèrent 28 jours à froid, préservant 100 % des polyphénols sans aucun solvant synthétique.</p>
+        <div class="story-facts">
+          <div class="fact-box">
+            <strong>100 %</strong>
+            <span>Origine botanique certifiée</span>
+          </div>
+          <div class="fact-box">
+            <strong>28 J</strong>
+            <span>Macération lente à froid</span>
+          </div>
+          <div class="fact-box">
+            <strong>0 %</strong>
+            <span>Silicone, huile minérale, PEG</span>
+          </div>
+        </div>
+        <a href="journal.html" class="btn btn-terracotta" data-i18n="story_cta">Lire le Journal de la Maison</a>
+      </div>
+    </div>
+  </section>
 
-  </main>
+  <section class="band-sage" id="rituals">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow eyebrow-forest" data-i18n="rit_eyebrow">Rituel Quotidien</span>
+          <h2 class="section-title"><span data-i18n="rit_title">Trois gestes</span> <em data-i18n="rit_em">essentiels</em></h2>
+        </div>
+        <p class="section-desc">Un protocole matin et soir pensé pour renforcer la barrière cutanée face aux variations climatiques alpines et urbaines.</p>
+      </div>
+      <div class="ritual-grid">
+        <article class="ritual-card">
+          <div class="ritual-step-head">
+            <span class="ritual-num">01</span>
+            <span class="ritual-time">Matin &amp; Soir · Préparer</span>
+          </div>
+          <div class="ritual-thumb">
+            <img src="assets/img/prod-brume-glacier.jpg" alt="Brume des Glaciers">
+          </div>
+          <h3>Brume des Glaciers</h3>
+          <p>Réveille l’épiderme d’un voile d’eau thermale alpine et d’hydrolat de mélisse sauvage pour optimiser l’absorption du sérum.</p>
+        </article>
+        <article class="ritual-card active">
+          <div class="ritual-step-head">
+            <span class="ritual-num">02</span>
+            <span class="ritual-time">Cœur du soin · Régénérer</span>
+          </div>
+          <div class="ritual-thumb">
+            <img src="assets/img/prod-serum-alpin.jpg" alt="Sérum Alpin Régénérant">
+          </div>
+          <h3>Sérum Alpin Régénérant</h3>
+          <p>Trois gouttes pressées entre les paumes infusent la peau en antioxydants d’édelweiss biologique et oméga-7 d’argousier.</p>
+        </article>
+        <article class="ritual-card">
+          <div class="ritual-step-head">
+            <span class="ritual-num">03</span>
+            <span class="ritual-time">Protection · Sceller</span>
+          </div>
+          <div class="ritual-thumb">
+            <img src="assets/img/prod-creme-edelweiss.jpg" alt="Crème Édelweiss Velours">
+          </div>
+          <h3>Crème Édelweiss Velours</h3>
+          <p>Enveloppe le visage d’un baume velouté à la gentiane jaune et au karité brut pour une hydratation calme pendant 24 heures.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
+  <section class="footer-terra-strip">
+    <div class="container terra-strip-inner">
+      <div>
+        <h3>Lettre Botanique de Haute-Savoie</h3>
+        <p>Carnets de récolte saisonniers, éditions limitées numérotées et invitations aux comptoirs d’Annecy &amp; Paris.</p>
+      </div>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Inscrit ✓';">
+        <input type="email" placeholder="votre@email.fr" aria-label="Email" required>
+        <button type="submit">S’inscrire</button>
+      </form>
+    </div>
+  </section>
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-col">
-          <span class="footer-brand">MAISON VALMONTÉ</span>
-          <p style="font-size:13.5px;line-height:1.7;max-width:300px;" data-i18n="footer_desc">Apothicaire botanique fondé en Haute-Savoie. Des soins sobres, sensoriels et durables, formulés en petites séries.</p>
+        <div class="footer-brand">
+          <a href="index.html" class="brand-crest" style="align-items:flex-start;text-align:left;">
+            <span class="brand-name">MAISON VALMONTÉ</span>
+            <span class="brand-sub">HAUTE-SAVOIE</span>
+          </a>
+          <p>Apothicaire botanique fondé en Haute-Savoie. Soins alpins formulés à froid en petites séries de 400 flacons.</p>
         </div>
         <div class="footer-col">
-          <h4 data-i18n="footer_col_1">Boutique</h4>
+          <h4>Boutique</h4>
           <ul>
-            <li><a href="shop.html" data-i18n="tab_serums">Sérums</a></li>
-            <li><a href="shop.html" data-i18n="tab_visage">Soins Visage</a></li>
-            <li><a href="shop.html" data-i18n="tab_corps">Corps</a></li>
-            <li><a href="shop.html" data-i18n="tab_coffrets">Coffrets</a></li>
+            <li><a href="shop.html">Toute la Collection</a></li>
+            <li><a href="product.html">Sérum Alpin Régénérant</a></li>
+            <li><a href="shop.html">Soins Visage &amp; Corps</a></li>
+            <li><a href="shop.html">Coffrets Rituel</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4 data-i18n="footer_col_2">La Maison</h4>
+          <h4>La Maison</h4>
           <ul>
-            <li><a href="journal.html">Haute-Savoie</a></li>
-            <li><a href="journal.html#essais" data-i18n="nav_journal">Journal</a></li>
-            <li><a href="journal.html#boutiques">Annecy · 14 Rue Royale</a></li>
-            <li><a href="journal.html#boutiques">Paris · 28 Rue des Francs-Bourgeois</a></li>
+            <li><a href="journal.html">Notre Savoir-Faire</a></li>
+            <li><a href="journal.html#journal-essays">Carnets de Récolte</a></li>
+            <li><a href="journal.html#boutiques">Comptoir Annecy</a></li>
+            <li><a href="journal.html#boutiques">Flagship Paris Marais</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4 data-i18n="footer_col_3">Lettre Botanique</h4>
-          <p style="font-size:13.5px;line-height:1.65;" data-i18n="footer_news_p">Recevez nos carnets de récolte saisonniers et invitations aux comptoirs d’Annecy et Paris.</p>
-          <form class="newsletter-form" onsubmit="event.preventDefault(); this.reset();">
-            <input type="email" placeholder="votre@email.fr" aria-label="Email">
-            <button type="submit" data-i18n="footer_news_btn">S’inscrire</button>
-          </form>
+          <h4>Ateliers</h4>
+          <ul>
+            <li>14 Rue Royale, 74000 Annecy</li>
+            <li>28 Rue des Francs-Bourgeois, 75003 Paris</li>
+            <li>bonjour@maison-valmonte.fr</li>
+          </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Maison Valmonté · Annecy-le-Vieux, Haute-Savoie</span>
-        <span>FR / EN · WordPress + WooCommerce · Optimized with WP Turbo Edge Perf</span>
+        <span>© 2026 Maison Valmonté — Haute-Savoie, France.</span>
+        <span>Verre ambré rechargeable · 100 % Origine Naturelle · FR / EN</span>
       </div>
     </div>
   </footer>
 
-  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <div class="bag-overlay" id="bag-overlay" data-close-bag></div>
   <aside class="bag-drawer" id="bag-drawer" aria-label="Panier">
     <div class="bag-header">
       <h3 data-i18n="bag_title">Votre Panier</h3>
-      <button type="button" class="bag-close" id="bag-close" aria-label="Fermer">×</button>
+      <button type="button" class="bag-close" data-close-bag aria-label="Fermer">×</button>
     </div>
-    <div class="bag-shipping" data-i18n="bag_free_ok">Livraison offerte débloquée — 2 échantillons botaniques inclus.</div>
+    <div class="bag-shipping-bar">
+      <div id="bag-ship-text">Livraison offerte débloquée — expédition sous 24 h depuis Annecy.</div>
+      <div class="shipping-track"><div class="shipping-fill" id="bag-ship-fill" style="width:100%"></div></div>
+    </div>
     <div class="bag-items" id="bag-items"></div>
     <div class="bag-footer">
-      <div class="bag-subtotal">
+      <div class="bag-samples-note" data-i18n="bag_samples">Inclus : 2 échantillons botaniques + pochon lin réutilisable</div>
+      <div class="bag-subtotal-row">
         <span data-i18n="bag_subtotal">Sous-total</span>
-        <span id="bag-subtotal-val">94 €</span>
+        <strong id="bag-subtotal">209 €</strong>
       </div>
-      <button type="button" class="btn btn-primary" style="width:100%;" data-i18n="bag_checkout">Passer la commande</button>
+      <button type="button" class="btn btn-terracotta" style="width:100%;" data-i18n="bag_checkout">Valider la commande</button>
     </div>
   </aside>
-
   <script src="assets/js/valmonte.js"></script>
 </body>
 </html>

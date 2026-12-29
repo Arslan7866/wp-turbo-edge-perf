@@ -1,176 +1,249 @@
 (() => {
   'use strict';
+
   const PRODUCTS = {
     'serum-alpin': { id: 'serum-alpin', name: { fr: 'Sérum Alpin Régénérant', en: 'Regenerating Alpine Serum' }, notes: { fr: 'Édelweiss Bio · Argousier', en: 'Organic Edelweiss · Sea Buckthorn' }, vol: '50 ml', price: 94, img: 'assets/img/prod-serum-alpin.jpg', category: 'serums' },
-    'huile-cimes': { id: 'huile-cimes', name: { fr: 'Huile Sèche des Cimes', en: 'Summit Dry Botanical Oil' }, notes: { fr: 'Pin Cembro · Arnica des Montagnes', en: 'Swiss Pine · Mountain Arnica' }, vol: '50 ml', price: 68, img: 'assets/img/prod-huile-cimes.jpg', category: 'corps' },
-    'creme-edelweiss': { id: 'creme-edelweiss', name: { fr: 'Crème Édelweiss Velours', en: 'Velvet Edelweiss Cream' }, notes: { fr: 'Gentiane Jaune · Beurre de Karité', en: 'Yellow Gentian · Raw Shea Butter' }, vol: '50 ml', price: 115, img: 'assets/img/prod-creme-edelweiss.jpg', category: 'visage' },
-    'brume-glacier': { id: 'brume-glacier', name: { fr: 'Brume des Glaciers', en: 'Glacier Botanical Mist' }, notes: { fr: 'Eau Thermale · Mélisse Sauvage', en: 'Thermal Spring Water · Wild Melissa' }, vol: '100 ml', price: 52, img: 'assets/img/prod-brume-glacier.jpg', category: 'visage' },
+    'creme-edelweiss': { id: 'creme-edelweiss', name: { fr: 'Crème Édelweiss Velours', en: 'Velvet Edelweiss Cream' }, notes: { fr: 'Gentiane Jaune · Karité Brut', en: 'Yellow Gentian · Raw Shea' }, vol: '50 ml', price: 115, img: 'assets/img/prod-creme-edelweiss.jpg', category: 'visage' },
+    'huile-cimes': { id: 'huile-cimes', name: { fr: 'Huile Sèche des Cimes', en: 'Summit Dry Botanical Oil' }, notes: { fr: 'Pin Cembro · Arnica Alpin', en: 'Swiss Pine · Alpine Arnica' }, vol: '50 ml', price: 68, img: 'assets/img/prod-huile-cimes.jpg', category: 'corps' },
+    'brume-glacier': { id: 'brume-glacier', name: { fr: 'Brume des Glaciers', en: 'Glacier Botanical Mist' }, notes: { fr: 'Eau Thermale · Mélisse', en: 'Thermal Water · Wild Melissa' }, vol: '100 ml', price: 52, img: 'assets/img/prod-brume-glacier.jpg', category: 'visage' },
     'elixir-terracotta': { id: 'elixir-terracotta', name: { fr: 'Élixir Nuit Réparateur', en: 'Restorative Night Elixir' }, notes: { fr: 'Rose Musquée · Immortelle', en: 'Wild Rosehip · Immortelle' }, vol: '30 ml', price: 86, img: 'assets/img/prod-elixir-terracotta.jpg', category: 'serums' },
-    'emulsion-lactee': { id: 'emulsion-lactee', name: { fr: 'Émulsion Lactée Douce', en: 'Gentle Milky Cleanser' }, notes: { fr: 'Avoine Alpine · Camomille Romaine', en: 'Alpine Oat · Roman Chamomile' }, vol: '120 ml', price: 48, img: 'assets/img/prod-emulsion-lactee.jpg', category: 'visage' },
-    'coffret-rituel': { id: 'coffret-rituel', name: { fr: 'Coffret Rituel d’Altitude', en: 'High-Altitude Ritual Set' }, notes: { fr: 'Sérum 30 ml · Crème 50 ml · Huile 30 ml', en: 'Serum 30 ml · Cream 50 ml · Oil 30 ml' }, vol: '3 Soins', price: 185, img: 'assets/img/hero-apothecary.jpg', category: 'coffrets' },
-    'baume-corps': { id: 'baume-corps', name: { fr: 'Baume Corps Cèdre & Pin', en: 'Cedar & Pine Body Balm' }, notes: { fr: 'Cèdre de l’Atlas · Cire d’Abeille', en: 'Atlas Cedar · Alpine Beeswax' }, vol: '150 ml', price: 64, img: 'assets/img/editorial-extraction.jpg', category: 'corps' }
+    'emulsion-lactee': { id: 'emulsion-lactee', name: { fr: 'Émulsion Lactée Douce', en: 'Gentle Milky Cleanser' }, notes: { fr: 'Avoine Alpine · Camomille', en: 'Alpine Oat · Chamomile' }, vol: '120 ml', price: 48, img: 'assets/img/prod-emulsion-lactee.jpg', category: 'visage' },
+    'coffret-rituel': { id: 'coffret-rituel', name: { fr: 'Coffret Rituel d’Altitude', en: 'High-Altitude Ritual Set' }, notes: { fr: 'Sérum · Crème · Huile Sèche', en: 'Serum · Cream · Dry Oil' }, vol: '3 Soins', price: 185, img: 'assets/img/hero-apothecary.jpg', category: 'coffrets' },
+    'baume-corps': { id: 'baume-corps', name: { fr: 'Baume Corps Cèdre & Pin', en: 'Cedar & Pine Body Balm' }, notes: { fr: 'Cèdre de l’Atlas · Cire Bio', en: 'Atlas Cedar · Organic Wax' }, vol: '150 ml', price: 64, img: 'assets/img/editorial-extraction.jpg', category: 'corps' }
   };
 
   const I18N = {
     fr: {
-      announcement: 'Livraison offerte dès 85 € · Formulé et mis en flacon en Haute-Savoie',
-      nav_shop: 'Boutique', nav_rituals: 'Rituels', nav_journal: 'Journal', nav_maison: 'La Maison', bag_label: 'Panier',
-      hero_eyebrow: 'Apothicaire Botanique · Haute-Savoie', hero_title_1: 'L’Apothicaire', hero_title_em: 'des Cimes.',
-      hero_lead: 'Soins botaniques formulés à froid à partir de plantes alpines récoltées à la main en Haute-Savoie. Flaconnés en verre ambré rechargeable.',
-      hero_cta_primary: 'Découvrir la Collection', hero_cta_secondary: 'Explorer le Sérum Alpin',
-      hero_meta_1: '100 % Origine Naturelle', hero_meta_2: 'Macération 28 Jours', hero_meta_3: 'Annecy · Paris',
-      sig_eyebrow: 'Collection Signature', sig_title: 'Quatre essentiels d’altitude',
-      sig_desc: 'Chaque formulation associe des extraits alpins pressés à froid à des textures sensorielles d’une pureté remarquable.',
-      sig_view_all: 'Voir toute la boutique', quick_add: '+ Ajouter au panier',
-      story_eyebrow: 'Notre Savoir-Faire', story_title_1: 'Macération lente à', story_title_em: '1 650 mètres', story_title_2: 'd’altitude.',
-      story_p: 'Dans notre laboratoire d’Annecy-le-Vieux, chaque fleur d’édelweiss, aiguille de pin cembro et racine de gentiane macère lentement durant vingt-huit jours sans chauffage excessif, préservant l’intégralité des actifs antioxydants.',
-      fact_1_label: 'Ingrédients naturels', fact_2_label: 'Jours de macération', fact_3_label: 'Verre rechargeable', story_cta: 'Lire notre histoire',
-      pillar_1_t: 'Cueillette Raisonnée', pillar_1_p: 'Nos plantes sont récoltées à la main entre juin et septembre auprès de producteurs biologiques de Haute-Savoie et du Valais.',
-      pillar_2_t: 'Verre Ambré Protecteur', pillar_2_p: 'Chaque flacon filtre naturellement les rayons UV pour préserver la vitalité des huiles végétales sans conservateurs synthétiques.',
-      pillar_3_t: 'Petites Séries Numérotées', pillar_3_p: 'Nous produisons par lots de 400 unités afin de garantir une fraîcheur irréprochable de la récolte jusqu’à votre salle de bain.',
-      journal_eyebrow: 'Le Journal Botanique', journal_title: 'Carnets de Haute-Savoie', journal_all: 'Lire le journal',
-      footer_desc: 'Apothicaire botanique fondé en Haute-Savoie. Des soins sobres, sensoriels et durables, formulés en petites séries.',
-      footer_col_1: 'Boutique', footer_col_2: 'La Maison', footer_col_3: 'Lettre Botanique',
-      footer_news_p: 'Recevez nos carnets de récolte saisonniers et invitations aux comptoirs d’Annecy et Paris.', footer_news_btn: 'S’inscrire',
-      bag_title: 'Votre Panier', bag_free_ok: 'Livraison offerte débloquée — 2 échantillons botaniques inclus.', bag_subtotal: 'Sous-total', bag_checkout: 'Passer la commande', toast_added: 'Ajouté au panier',
-      shop_title: 'La Collection Botanique', shop_sub: 'Huit formulations essentielles pensées comme un rituel sobre et complet pour le visage et le corps.',
-      tab_all: 'Tout', tab_serums: 'Sérums', tab_visage: 'Soins Visage', tab_corps: 'Corps', tab_coffrets: 'Coffrets',
-      pdp_eyebrow: 'Sérum Visage · Haute-Savoie', pdp_stock: 'En stock · Expédié sous 24 h',
-      pdp_desc: 'Un sérum huileux d’une finesse exceptionnelle, concentré en édelweiss biologique des Alpes et en baies d’argousier pressées à froid. Il restaure la barrière lipidique, apaise les peaux exposées au froid et révèle un éclat calme et durable.',
-      pdp_vol_label: 'Choisir le format', pdp_add: 'Ajouter au panier',
-      acc_1_t: 'Ingrédients Clés & Origine', acc_1_p: 'Extrait d’Édelweiss bio (Haute-Savoie), huile de baies d’Argousier pressée à froid (Valais), squalane d’olive et vitamine E naturelle. 99,6 % d’origine naturelle, vegan et sans parfum de synthèse.',
-      acc_2_t: 'Rituel d’Application', acc_2_p: 'Matin et soir, chauffez trois à quatre gouttes au creux des paumes puis appliquez par pressions lentes sur peau légèrement humide après la Brume des Glaciers.',
-      acc_3_t: 'Livraison, Échantillons & Retours', acc_3_p: 'Livraison Colissimo neutre en carbone offerte dès 85 €. Deux fioles d’échantillons glissées dans chaque commande. Retours gratuits sous 30 jours.',
-      pair_title: 'Compléter le Rituel', journal_hero_t: 'La Maison & Le Journal',
-      journal_hero_p: 'Récits de cueillette en Haute-Savoie, savoir-faire d’extraction lente et architecture de nos comptoirs.',
-      boutiques_eyebrow: 'Nos Comptoirs', boutiques_title: 'Rencontrer la Maison'
+      announce: 'Livraison offerte dès 85 € · Formulé à froid en Haute-Savoie · Flacons verre ambré rechargeables',
+      nav_home: 'Accueil', nav_shop: 'Boutique', nav_pdp: 'Sérum Alpin', nav_journal: 'Journal', bag_label: 'Panier',
+      hero_pill: 'Récolte d’Altitude · Haute-Savoie',
+      hero_t1: 'L’Apothicaire', hero_em: 'des Cimes.',
+      hero_lead: 'Soins botaniques pressés à froid à partir de plantes alpines cueillies à la main en Haute-Savoie. Flaconnés en petites séries numérotées.',
+      hero_cta1: 'Découvrir la Boutique', hero_cta2: 'Explorer le Sérum Alpin',
+      m1: 'Origine naturelle', m2: 'Macération lente', m3: 'Ateliers Annecy & Paris',
+      sig_eyebrow: 'Collection Signature', sig_title: 'Quatre essentiels', sig_em: 'd’altitude',
+      sig_desc: 'Des formulations concentrées en actifs alpins bruts, conçues pour apaiser, réparer et illuminer durablement.',
+      sig_all: 'Voir les 8 soins', quick_add: '+ Ajouter au panier',
+      story_eyebrow: 'Extraction Botanique', story_t1: 'Macération lente à', story_em: '1 650 mètres', story_t2: 'd’altitude.',
+      story_p: 'Dans notre laboratoire d’Annecy-le-Vieux, fleurs d’édelweiss, aiguilles de pin cembro et baies d’argousier macèrent 28 jours à froid, préservant 100 % des polyphénols sans aucun solvant synthétique.',
+      story_cta: 'Lire le Journal de la Maison',
+      rit_eyebrow: 'Rituel Quotidien', rit_title: 'Trois gestes', rit_em: 'essentiels',
+      bag_title: 'Votre Panier', bag_subtotal: 'Sous-total', bag_checkout: 'Valider la commande',
+      bag_free_ok: 'Livraison offerte débloquée — expédition sous 24 h depuis Annecy.',
+      bag_samples: 'Inclus : 2 échantillons botaniques + pochon lin réutilisable'
     },
     en: {
-      announcement: 'Complimentary shipping from €85 · Formulated & bottled in Haute-Savoie, France',
-      nav_shop: 'Shop', nav_rituals: 'Rituals', nav_journal: 'Journal', nav_maison: 'Maison', bag_label: 'Bag',
-      hero_eyebrow: 'Botanical Apothecary · Haute-Savoie', hero_title_1: 'The Alpine', hero_title_em: 'Apothecary.',
-      hero_lead: 'Cold-infused botanical skincare crafted from hand-harvested alpine plants in Haute-Savoie. Bottled in refillable amber glass.',
-      hero_cta_primary: 'Explore the Collection', hero_cta_secondary: 'Discover Alpine Serum',
-      hero_meta_1: '100% Natural Origin', hero_meta_2: '28-Day Maceration', hero_meta_3: 'Annecy · Paris',
-      sig_eyebrow: 'Signature Collection', sig_title: 'Four high-altitude essentials',
-      sig_desc: 'Each formulation pairs cold-pressed alpine extracts with quiet, sensory textures of remarkable purity.',
-      sig_view_all: 'View full catalog', quick_add: '+ Quick Add',
-      story_eyebrow: 'Our Craft', story_title_1: 'Slow maceration at', story_title_em: '1,650 metres', story_title_2: 'elevation.',
-      story_p: 'Inside our Annecy-le-Vieux studio, every edelweiss blossom, Swiss pine needle and gentian root infuses slowly over twenty-eight days without excess heat, preserving full antioxidant potency.',
-      fact_1_label: 'Natural origin', fact_2_label: 'Days maceration', fact_3_label: 'Refillable glass', story_cta: 'Read our story',
-      pillar_1_t: 'Mindful Wildcrafting', pillar_1_p: 'Our botanicals are hand-harvested between June and September with certified organic growers across Haute-Savoie and Valais.',
-      pillar_2_t: 'Protective Amber Glass', pillar_2_p: 'Every apothecary bottle naturally filters UV light to safeguard botanical oils without synthetic preservatives.',
-      pillar_3_t: 'Numbered Small Batches', pillar_3_p: 'We compound in batches of 400 units to preserve peak freshness from mountain harvest to your daily ritual.',
-      journal_eyebrow: 'Botanical Journal', journal_title: 'Notes from Haute-Savoie', journal_all: 'Read the journal',
-      footer_desc: 'Botanical apothecary founded in Haute-Savoie. Unhurried, tactile skincare formulated in numbered small batches.',
-      footer_col_1: 'Shop', footer_col_2: 'The Maison', footer_col_3: 'Botanical Letter',
-      footer_news_p: 'Receive seasonal harvest notes and invitations to our Annecy and Paris apothecary spaces.', footer_news_btn: 'Subscribe',
-      bag_title: 'Your Bag', bag_free_ok: 'Complimentary shipping unlocked — 2 botanical samples included.', bag_subtotal: 'Subtotal', bag_checkout: 'Proceed to Checkout', toast_added: 'Added to your bag',
-      shop_title: 'The Botanical Collection', shop_sub: 'Eight essential formulations conceived as a calm, complete daily ritual for face and body.',
-      tab_all: 'All', tab_serums: 'Serums', tab_visage: 'Face Care', tab_corps: 'Body', tab_coffrets: 'Gift Sets',
-      pdp_eyebrow: 'Facial Serum · Haute-Savoie', pdp_stock: 'In stock · Dispatches within 24h',
-      pdp_desc: 'An extraordinarily fine botanical oil serum concentrated in organic alpine edelweiss and cold-pressed sea buckthorn berries. Restores the lipid barrier, calms wind-exposed skin, and leaves a quiet, lasting radiance.',
-      pdp_vol_label: 'Select volume', pdp_add: 'Add to Bag',
-      acc_1_t: 'Key Ingredients & Origin', acc_1_p: 'Organic Edelweiss extract (Haute-Savoie), cold-pressed Sea Buckthorn berry oil (Valais), olive squalane and natural vitamin E. 99.6% natural origin, certified vegan and free from synthetic fragrance.',
-      acc_2_t: 'Application Ritual', acc_2_p: 'Morning and evening, warm three to four drops between your palms and press gently onto damp skin immediately following Glacier Botanical Mist.',
-      acc_3_t: 'Shipping, Samples & Returns', acc_3_p: 'Carbon-neutral shipping complimentary on orders over €85. Two glass sample vials included with every order. Free 30-day returns.',
-      pair_title: 'Complete the Ritual', journal_hero_t: 'The Maison & Journal',
-      journal_hero_p: 'Field notes from Haute-Savoie harvests, slow cold-extraction craft, and the architecture of our boutiques.',
-      boutiques_eyebrow: 'Our Boutiques', boutiques_title: 'Visit the Maison'
+      announce: 'Complimentary shipping over €85 · Cold-formulated in Haute-Savoie · Refillable amber glass',
+      nav_home: 'Home', nav_shop: 'Boutique', nav_pdp: 'Alpine Serum', nav_journal: 'Journal', bag_label: 'Bag',
+      hero_pill: 'Alpine Harvest · Haute-Savoie',
+      hero_t1: 'The Alpine', hero_em: 'Apothecary.',
+      hero_lead: 'Cold-pressed botanical skincare crafted from wild alpine flora hand-harvested in Haute-Savoie. Bottled in numbered small batches.',
+      hero_cta1: 'Explore the Boutique', hero_cta2: 'Discover Alpine Serum',
+      m1: 'Natural origin', m2: 'Cold maceration', m3: 'Annecy & Paris Ateliers',
+      sig_eyebrow: 'Signature Collection', sig_title: 'Four high-altitude', sig_em: 'essentials',
+      sig_desc: 'Concentrated botanical formulas rich in raw alpine extracts, designed to calm, repair, and restore lasting radiance.',
+      sig_all: 'View all 8 formulas', quick_add: '+ Add to bag',
+      story_eyebrow: 'Botanical Extraction', story_t1: 'Slow maceration at', story_em: '1,650 meters', story_t2: 'altitude.',
+      story_p: 'Inside our Annecy-le-Vieux laboratory, organic edelweiss blossoms, Swiss pine needles, and sea buckthorn berries macerate cold for 28 days, preserving 100% of active polyphenols.',
+      story_cta: 'Read the Maison Journal',
+      rit_eyebrow: 'Daily Ritual', rit_title: 'Three essential', rit_em: 'steps',
+      bag_title: 'Your Shopping Bag', bag_subtotal: 'Subtotal', bag_checkout: 'Proceed to Checkout',
+      bag_free_ok: 'Complimentary express shipping unlocked — dispatched within 24h.',
+      bag_samples: 'Included: 2 botanical samples + reusable linen pouch'
     }
   };
 
-  let lang = localStorage.getItem('valmonte_lang') || 'fr';
-  let bag = JSON.parse(localStorage.getItem('valmonte_bag') || 'null') || [{ id: 'serum-alpin', vol: '50 ml', price: 94, qty: 1 }];
-  function saveBag() { localStorage.setItem('valmonte_bag', JSON.stringify(bag)); }
-  function formatPrice(val) { return lang === 'fr' ? (val + ' €') : ('€' + val); }
+  let lang = localStorage.getItem('mv_lang') || 'fr';
+  let bag = JSON.parse(localStorage.getItem('mv_bag') || 'null') || [
+    { id: 'serum-alpin', vol: '50 ml', price: 94, qty: 1 },
+    { id: 'creme-edelweiss', vol: '50 ml', price: 115, qty: 1 }
+  ];
 
-  function applyLang(nextLang) {
-    lang = nextLang;
-    localStorage.setItem('valmonte_lang', lang);
-    document.documentElement.lang = lang;
-    document.querySelectorAll('.lang-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.lang === lang));
-    const dict = I18N[lang];
-    document.querySelectorAll('[data-i18n]').forEach((el) => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
-    document.querySelectorAll('[data-prod-name]').forEach((el) => { const p = PRODUCTS[el.dataset.prodName]; if (p) el.textContent = p.name[lang]; });
-    document.querySelectorAll('[data-prod-notes]').forEach((el) => { const p = PRODUCTS[el.dataset.prodNotes]; if (p) el.textContent = p.notes[lang]; });
-    document.querySelectorAll('[data-price-eur]').forEach((el) => { el.textContent = formatPrice(Number(el.dataset.priceEur)); });
-    renderBag();
-  }
+  const saveBag = () => localStorage.setItem('mv_bag', JSON.stringify(bag));
 
   function showToast(msg) {
-    let t = document.getElementById('vm-toast');
-    if (!t) { t = document.createElement('div'); t.id = 'vm-toast'; t.className = 'toast'; document.body.appendChild(t); }
-    t.textContent = msg; t.classList.add('show');
-    clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove('show'), 2400);
-  }
-
-  function addToBag(id, vol, price, qty) {
-    const p = PRODUCTS[id]; if (!p) return;
-    const targetVol = vol || p.vol; const targetPrice = price || p.price; const addQty = qty || 1;
-    const existing = bag.find((it) => it.id === id && it.vol === targetVol);
-    if (existing) existing.qty += addQty; else bag.push({ id: id, vol: targetVol, price: targetPrice, qty: addQty });
-    saveBag(); renderBag(); showToast(I18N[lang].toast_added + ' · ' + p.name[lang]);
+    let t = document.getElementById('mv-toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'mv-toast';
+      t.className = 'bag-toast';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2200);
   }
 
   function renderBag() {
+    const countEl = document.querySelectorAll('.bag-count');
     const totalQty = bag.reduce((s, i) => s + i.qty, 0);
-    const totalEur = bag.reduce((s, i) => s + i.price * i.qty, 0);
-    document.querySelectorAll('.bag-count').forEach((el) => { el.textContent = '(' + totalQty + ')'; });
-    const sub = document.getElementById('bag-subtotal-val'); if (sub) sub.textContent = formatPrice(totalEur);
-    const list = document.getElementById('bag-items'); if (!list) return;
-    list.innerHTML = bag.map((item, idx) => {
+    countEl.forEach(el => { el.textContent = String(totalQty); });
+
+    const itemsWrap = document.getElementById('bag-items');
+    const subEl = document.getElementById('bag-subtotal');
+    const shipText = document.getElementById('bag-ship-text');
+    const shipFill = document.getElementById('bag-ship-fill');
+    if (!itemsWrap) return;
+
+    const subtotal = bag.reduce((s, i) => s + i.price * i.qty, 0);
+    if (subEl) subEl.textContent = subtotal + ' €';
+    const pct = Math.min(100, Math.round((subtotal / 85) * 100));
+    if (shipFill) shipFill.style.width = pct + '%';
+    if (shipText) {
+      if (subtotal >= 85) {
+        shipText.textContent = I18N[lang].bag_free_ok;
+      } else {
+        const diff = 85 - subtotal;
+        shipText.textContent = lang === 'fr'
+          ? `Plus que ${diff} € pour la livraison offerte.`
+          : `Add €${diff} more for complimentary shipping.`;
+      }
+    }
+
+    itemsWrap.innerHTML = bag.map((item, idx) => {
       const p = PRODUCTS[item.id] || PRODUCTS['serum-alpin'];
-      return '<div class="bag-item"><img src="' + p.img + '" alt="' + p.name[lang] + '"><div>' +
-        '<div class="bag-item-title">' + p.name[lang] + '</div>' +
-        '<div class="bag-item-meta">' + item.vol + ' · ' + p.notes[lang] + '</div>' +
-        '<div class="bag-item-row"><div class="bag-qty"><button type="button" data-bag-dec="' + idx + '">−</button><span>' + item.qty + '</span><button type="button" data-bag-inc="' + idx + '">+</button></div><strong>' + formatPrice(item.price * item.qty) + '</strong></div>' +
-        '</div></div>';
+      return `
+        <div class="bag-item">
+          <img src="${p.img}" alt="${p.name[lang]}">
+          <div>
+            <div class="bag-item-title">${p.name[lang]}</div>
+            <div class="bag-item-sub">${item.vol} · ${p.notes[lang]}</div>
+            <div class="bag-item-controls">
+              <div class="qty-box">
+                <button type="button" data-qty="${idx}" data-delta="-1" aria-label="Decrease">−</button>
+                <span>${item.qty}</span>
+                <button type="button" data-qty="${idx}" data-delta="1" aria-label="Increase">+</button>
+              </div>
+              <span class="bag-item-price">${item.price * item.qty} €</span>
+            </div>
+          </div>
+        </div>
+      `;
     }).join('');
+
+    itemsWrap.querySelectorAll('[data-qty]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-qty'));
+        const delta = Number(btn.getAttribute('data-delta'));
+        bag[idx].qty += delta;
+        if (bag[idx].qty <= 0) bag.splice(idx, 1);
+        saveBag();
+        renderBag();
+      });
+    });
   }
 
-  function toggleDrawer(open) {
-    const d = document.getElementById('bag-drawer'); const b = document.getElementById('drawer-backdrop');
-    if (!d || !b) return; d.classList.toggle('open', open); b.classList.toggle('open', open);
+  function openBag() {
+    document.getElementById('bag-overlay')?.classList.add('open');
+    document.getElementById('bag-drawer')?.classList.add('open');
+    renderBag();
+  }
+
+  function closeBag() {
+    document.getElementById('bag-overlay')?.classList.remove('open');
+    document.getElementById('bag-drawer')?.classList.remove('open');
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (I18N[lang] && I18N[lang][k]) el.textContent = I18N[lang][k];
+    });
+    renderBag();
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.lang-btn').forEach((btn) => btn.addEventListener('click', () => applyLang(btn.dataset.lang)));
-    document.querySelectorAll('.bag-trigger').forEach((btn) => btn.addEventListener('click', () => toggleDrawer(true)));
-    const closeBtn = document.getElementById('bag-close'); if (closeBtn) closeBtn.addEventListener('click', () => toggleDrawer(false));
-    const backdrop = document.getElementById('drawer-backdrop'); if (backdrop) backdrop.addEventListener('click', () => toggleDrawer(false));
-    document.addEventListener('click', (e) => {
-      const inc = e.target.closest('[data-bag-inc]'); const dec = e.target.closest('[data-bag-dec]'); const quick = e.target.closest('[data-quick-add]');
-      if (inc) { bag[Number(inc.dataset.bagInc)].qty += 1; saveBag(); renderBag(); }
-      else if (dec) { const i = Number(dec.dataset.bagDec); bag[i].qty -= 1; if (bag[i].qty <= 0) bag.splice(i, 1); saveBag(); renderBag(); }
-      else if (quick) { e.preventDefault(); addToBag(quick.dataset.quickAdd); }
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lang = btn.dataset.lang;
+        localStorage.setItem('mv_lang', lang);
+        applyLang();
+      });
     });
-    const tabs = document.querySelectorAll('.filter-tab');
-    tabs.forEach((tab) => tab.addEventListener('click', () => {
-      tabs.forEach((t) => t.classList.remove('active')); tab.classList.add('active');
-      const cat = tab.dataset.filter; let visible = 0;
-      document.querySelectorAll('[data-product-cat]').forEach((card) => { const m = cat === 'all' || card.dataset.productCat === cat; card.style.display = m ? '' : 'none'; if (m) visible += 1; });
-      const cnt = document.getElementById('catalog-count'); if (cnt) cnt.textContent = visible + ' formulations';
-    }));
-    const mainImg = document.getElementById('pdp-main-photo');
-    document.querySelectorAll('.pdp-thumb').forEach((thumb) => thumb.addEventListener('click', () => {
-      document.querySelectorAll('.pdp-thumb').forEach((t) => t.classList.remove('active')); thumb.classList.add('active');
-      if (mainImg) mainImg.src = thumb.dataset.src;
-    }));
-    let selectedVol = '50 ml'; let selectedPrice = 94; let pdpQty = 1;
-    document.querySelectorAll('.vol-btn').forEach((btn) => btn.addEventListener('click', () => {
-      document.querySelectorAll('.vol-btn').forEach((b) => b.classList.remove('active')); btn.classList.add('active');
-      selectedVol = btn.dataset.vol; selectedPrice = Number(btn.dataset.price);
-      const pEl = document.getElementById('pdp-live-price'); if (pEl) { pEl.dataset.priceEur = String(selectedPrice); pEl.textContent = formatPrice(selectedPrice); }
-    }));
-    const qv = document.getElementById('pdp-qty-val'); const qd = document.getElementById('pdp-qty-dec'); const qi = document.getElementById('pdp-qty-inc');
-    if (qd && qi && qv) {
-      qd.addEventListener('click', () => { pdpQty = Math.max(1, pdpQty - 1); qv.textContent = String(pdpQty); });
-      qi.addEventListener('click', () => { pdpQty += 1; qv.textContent = String(pdpQty); });
+
+    document.querySelectorAll('[data-open-bag]').forEach(el => el.addEventListener('click', openBag));
+    document.querySelectorAll('[data-close-bag]').forEach(el => el.addEventListener('click', closeBag));
+
+    document.querySelectorAll('[data-add-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-add-id');
+        const p = PRODUCTS[id];
+        if (!p) return;
+        const vol = btn.getAttribute('data-add-vol') || p.vol;
+        const price = Number(btn.getAttribute('data-add-price') || p.price);
+        const existing = bag.find(i => i.id === id && i.vol === vol);
+        if (existing) existing.qty += 1;
+        else bag.push({ id, vol, price, qty: 1 });
+        saveBag();
+        renderBag();
+        showToast((lang === 'fr' ? 'Ajouté au panier : ' : 'Added to bag: ') + p.name[lang]);
+        openBag();
+      });
+    });
+
+    // Shop category pill filters
+    const pills = document.querySelectorAll('.filter-pill');
+    const cards = document.querySelectorAll('[data-cat]');
+    const countLabel = document.getElementById('catalog-count');
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const filter = pill.dataset.filter;
+        let visible = 0;
+        cards.forEach(c => {
+          const match = filter === 'all' || c.dataset.cat === filter;
+          c.style.display = match ? '' : 'none';
+          if (match) visible += 1;
+        });
+        if (countLabel) {
+          countLabel.textContent = visible + (lang === 'fr' ? ' formulations affichées' : ' formulas shown');
+        }
+      });
+    });
+
+    // PDP gallery thumbnails
+    const mainImg = document.getElementById('pdp-main-img');
+    document.querySelectorAll('.pdp-thumb').forEach(th => {
+      th.addEventListener('click', () => {
+        document.querySelectorAll('.pdp-thumb').forEach(t => t.classList.remove('active'));
+        th.classList.add('active');
+        if (mainImg && th.dataset.src) mainImg.src = th.dataset.src;
+      });
+    });
+
+    // PDP volume selector
+    const pdpPrice = document.getElementById('pdp-price-val');
+    const pdpAddBtn = document.getElementById('pdp-add-btn');
+    document.querySelectorAll('.vol-btn').forEach(vb => {
+      vb.addEventListener('click', () => {
+        document.querySelectorAll('.vol-btn').forEach(v => v.classList.remove('active'));
+        vb.classList.add('active');
+        if (pdpPrice) pdpPrice.textContent = vb.dataset.price + ' €';
+        if (pdpAddBtn) {
+          pdpAddBtn.setAttribute('data-add-vol', vb.dataset.vol);
+          pdpAddBtn.setAttribute('data-add-price', vb.dataset.price);
+        }
+      });
+    });
+
+    // Accordions
+    document.querySelectorAll('.accordion-trigger').forEach(tr => {
+      tr.addEventListener('click', () => {
+        tr.closest('.accordion-item')?.classList.toggle('open');
+      });
+    });
+
+    // Support ?bag=open for automated showcase or direct deep-link
+    if (new URLSearchParams(window.location.search).get('bag') === 'open') {
+      openBag();
     }
-    const pdpAdd = document.getElementById('pdp-add-btn');
-    if (pdpAdd) pdpAdd.addEventListener('click', () => { addToBag('serum-alpin', selectedVol, selectedPrice, pdpQty); toggleDrawer(true); });
-    document.querySelectorAll('.accordion-trigger').forEach((tr) => tr.addEventListener('click', () => tr.closest('.accordion-item').classList.toggle('open')));
-    applyLang(lang);
+
+    applyLang();
   });
 })();

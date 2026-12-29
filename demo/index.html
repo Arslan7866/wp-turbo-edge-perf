@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WP Turbo Edge Perf — Core Web Vitals &amp; Multilingual Lab</title>
+  <link rel="stylesheet" href="../assets/css/perf-lab.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            WP Turbo Edge Perf
+            <span class="version-pill">v1.2.0</span>
+          </div>
+          <div class="brand-sub">Core Web Vitals Optimizer · Surrogate-Key Edge Cache · FR / EN / DE Router</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Performance Lab Views">
+        <button type="button" class="nav-tab is-active" data-tab="overview" role="tab">
+          <span class="tab-dot"></span> CWV Overview
+        </button>
+        <button type="button" class="nav-tab" data-tab="waterfall" role="tab">
+          <span class="tab-dot"></span> Asset Waterfall
+        </button>
+        <button type="button" class="nav-tab" data-tab="multilingual" role="tab">
+          <span class="tab-dot"></span> Multilingual Matrix
+        </button>
+      </nav>
+
+      <div class="mode-switch-wrap">
+        <div class="mode-switch" role="group" aria-label="Optimization Comparison">
+          <button type="button" class="mode-btn" data-mode="before">Before</button>
+          <button type="button" class="mode-btn is-active" data-mode="after">After Turbo</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ── TAB 1: CORE WEB VITALS OVERVIEW ───────────────────────── -->
+    <section id="panel-overview" class="tab-panel is-active">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Real-Time Performance Telemetry</div>
+          <h1 class="section-title">Core Web Vitals &amp; Surrogate-Key Edge Cache</h1>
+        </div>
+        <div id="overview-status-chip" class="status-chip">
+          <span class="pulse-dot"></span> Edge Cache Active · All Core Web Vitals Passing
+        </div>
+      </div>
+
+      <div class="cwv-hero-grid">
+        <div class="card lighthouse-card">
+          <div class="card-meta">LIGHTHOUSE MOBILE + DESKTOP</div>
+          <div class="lighthouse-ring-wrap">
+            <svg class="gauge-svg" viewBox="0 0 150 150">
+              <circle class="gauge-track" cx="75" cy="75" r="64"></circle>
+              <circle id="lh-progress" class="gauge-progress" cx="75" cy="75" r="64"></circle>
+            </svg>
+            <div class="gauge-center">
+              <div id="lh-score" class="lh-score">99</div>
+              <div class="lh-denom">/ 100 SCORE</div>
+            </div>
+          </div>
+          <div class="lh-caption">Weighted CWV composite · PHP 8.2+ &amp; Zero-jQuery ES6</div>
+        </div>
+
+        <div class="vitals-grid">
+          <div class="card vital-card">
+            <div class="vital-top">
+              <span class="vital-abbr">LCP</span>
+              <span id="badge-lcp" class="vital-badge">PASS</span>
+            </div>
+            <div class="vital-ring-row">
+              <div class="mini-gauge">
+                <svg class="gauge-svg" viewBox="0 0 60 60">
+                  <circle class="gauge-track" cx="30" cy="30" r="25"></circle>
+                  <circle id="gauge-lcp" class="gauge-progress" cx="30" cy="30" r="25"></circle>
+                </svg>
+                <div id="subscore-lcp" class="mini-gauge-val">97</div>
+              </div>
+              <div>
+                <div id="val-lcp" class="vital-number">0.8s</div>
+                <div class="vital-name">Largest Contentful Paint</div>
+              </div>
+            </div>
+            <div class="vital-foot">
+              <span>Target &le; 2.5s</span>
+              <span id="delta-lcp" class="delta-pill">-74.8%</span>
+            </div>
+          </div>
+
+          <div class="card vital-card">
+            <div class="vital-top">
+              <span class="vital-abbr">INP</span>
+              <span id="badge-inp" class="vital-badge">PASS</span>
+            </div>
+            <div class="vital-ring-row">
+              <div class="mini-gauge">
+                <svg class="gauge-svg" viewBox="0 0 60 60">
+                  <circle class="gauge-track" cx="30" cy="30" r="25"></circle>
+                  <circle id="gauge-inp" class="gauge-progress" cx="30" cy="30" r="25"></circle>
+                </svg>
+                <div id="subscore-inp" class="mini-gauge-val">98</div>
+              </div>
+              <div>
+                <div id="val-inp" class="vital-number">34ms</div>
+                <div class="vital-name">Interaction to Next Paint</div>
+              </div>
+            </div>
+            <div class="vital-foot">
+              <span>Target &le; 200ms</span>
+              <span id="delta-inp" class="delta-pill">-84.4%</span>
+            </div>
+          </div>
+
+          <div class="card vital-card">
+            <div class="vital-top">
+              <span class="vital-abbr">CLS</span>
+              <span id="badge-cls" class="vital-badge">PASS</span>
+            </div>
+            <div class="vital-ring-row">
+              <div class="mini-gauge">
+                <svg class="gauge-svg" viewBox="0 0 60 60">
+                  <circle class="gauge-track" cx="30" cy="30" r="25"></circle>
+                  <circle id="gauge-cls" class="gauge-progress" cx="30" cy="30" r="25"></circle>
+                </svg>
+                <div id="subscore-cls" class="mini-gauge-val">100</div>
+              </div>
+              <div>
+                <div id="val-cls" class="vital-number">0.004</div>
+                <div class="vital-name">Cumulative Layout Shift</div>
+              </div>
+            </div>
+            <div class="vital-foot">
+              <span>Target &le; 0.100</span>
+              <span id="delta-cls" class="delta-pill">-97.9%</span>
+            </div>
+          </div>
+
+          <div class="card vital-card">
+            <div class="vital-top">
+              <span class="vital-abbr">TTFB</span>
+              <span id="badge-ttfb" class="vital-badge">PASS</span>
+            </div>
+            <div class="vital-ring-row">
+              <div class="mini-gauge">
+                <svg class="gauge-svg" viewBox="0 0 60 60">
+                  <circle class="gauge-track" cx="30" cy="30" r="25"></circle>
+                  <circle id="gauge-ttfb" class="gauge-progress" cx="30" cy="30" r="25"></circle>
+                </svg>
+                <div id="subscore-ttfb" class="mini-gauge-val">99</div>
+              </div>
+              <div>
+                <div id="val-ttfb" class="vital-number">42ms</div>
+                <div class="vital-name">Time to First Byte</div>
+              </div>
+            </div>
+            <div class="vital-foot">
+              <span>Target &le; 800ms</span>
+              <span id="delta-ttfb" class="delta-pill">-89.1%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overview-bottom-grid">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Surrogate-Key Edge Cache Telemetry</h2>
+              <div class="card-meta">Click any tag below to trigger instant atomic invalidation</div>
+            </div>
+            <button id="btn-purge-all" type="button" class="btn-primary">Purge All Tags</button>
+          </div>
+
+          <div class="cache-hero-row">
+            <div>
+              <div class="card-meta">EDGE CACHE HIT RATIO</div>
+              <div id="cache-hit-ratio" class="cache-ratio-val">98.4%</div>
+            </div>
+            <div class="cache-kpi-strip">
+              <div class="cache-kpi">
+                <div id="cache-requests-count" class="cache-kpi-num">14</div>
+                <div class="cache-kpi-lbl">Requests</div>
+              </div>
+              <div class="cache-kpi">
+                <div id="cache-bytes-count" class="cache-kpi-num">318 KB</div>
+                <div class="cache-kpi-lbl">Transferred</div>
+              </div>
+              <div class="cache-kpi">
+                <div id="cache-purge-count" class="cache-kpi-num">0</div>
+                <div class="cache-kpi-lbl">Session Purges</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tag-cloud" class="tag-cloud"></div>
+
+          <div class="headers-box">
+            <div><span class="h-key">X-Turbo-Cache:</span> <span class="h-val">HIT</span></div>
+            <div><span class="h-key">Cache-Control:</span> <span class="h-val">public, max-age=300, s-maxage=3600, stale-while-revalidate=86400</span></div>
+            <div><span class="h-key">Surrogate-Key:</span> <span class="h-val">post:42 locale:fr term:news home:v2</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Before vs. After Optimization Delta</h2>
+              <div class="card-meta">Pink = Unoptimized WP · Emerald = Turbo Edge Perf</div>
+            </div>
+            <span class="version-pill">REST /turbo/v1/metrics</span>
+          </div>
+          <div id="compare-list" class="compare-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TAB 2: ASSET WATERFALL & CRITICAL CSS INSPECTOR ───────── -->
+    <section id="panel-waterfall" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">AssetPipeline &amp; MediaPipeline Diagnostics</div>
+          <h1 class="section-title">Request Waterfall, Critical CSS &amp; AVIF/WebP Savings</h1>
+        </div>
+        <div class="status-chip">
+          <span class="pulse-dot"></span> 0 Render-Blocking CSS · 0 Blocking JS
+        </div>
+      </div>
+
+      <div class="waterfall-layout">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Live Asset Loading Waterfall</h2>
+              <div class="card-meta">Toggle Before / After in header to animate timeline compression</div>
+            </div>
+            <span class="version-pill">HTTP/3 · Brotli</span>
+          </div>
+          <div id="waterfall-table" class="waterfall-table"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Payload &amp; Next-Gen Media Savings</h2>
+              <span class="card-meta">AVIF + WebP + Minified CSS</span>
+            </div>
+            <div class="savings-hero">
+              <div class="savings-tile">
+                <div id="savings-before" class="savings-tile-val">1842 KB</div>
+                <div class="savings-tile-lbl">Before Payload</div>
+              </div>
+              <div class="savings-tile">
+                <div id="savings-after" class="savings-tile-val is-green">318 KB</div>
+                <div class="savings-tile-lbl">After Turbo</div>
+              </div>
+              <div class="savings-tile">
+                <div id="savings-pct" class="savings-tile-val is-green">-82.7%</div>
+                <div class="savings-tile-lbl">Bytes Saved</div>
+              </div>
+            </div>
+            <pre class="code-block"><span class="c-dim">&lt;!-- MediaPipeline.php: Zero-CLS &lt;picture&gt; output --&gt;</span>
+<span class="c-tag">&lt;picture&gt;</span>
+  <span class="c-tag">&lt;source</span> <span class="c-attr">type</span>=<span class="c-str">"image/avif"</span> <span class="c-attr">srcset</span>=<span class="c-str">"hero-960w.avif 960w, hero-1440w.avif 1440w"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;source</span> <span class="c-attr">type</span>=<span class="c-str">"image/webp"</span> <span class="c-attr">srcset</span>=<span class="c-str">"hero-960w.webp 960w, hero-1440w.webp 1440w"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;img</span> <span class="c-attr">src</span>=<span class="c-str">"hero.jpg"</span> <span class="c-attr">width</span>=<span class="c-str">"1440"</span> <span class="c-attr">height</span>=<span class="c-str">"810"</span> <span class="c-attr">fetchpriority</span>=<span class="c-str">"high"</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;/picture&gt;</span></pre>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Critical CSS &amp; Delayed JS Rewriter</h2>
+              <span class="card-meta">AssetPipeline.php</span>
+            </div>
+            <pre class="code-block"><span class="c-dim">&lt;!-- Inlined Critical CSS + Preload Swap --&gt;</span>
+<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"preload"</span> <span class="c-attr">as</span>=<span class="c-str">"image"</span> <span class="c-attr">href</span>=<span class="c-str">"/uploads/hero.avif"</span> <span class="c-attr">fetchpriority</span>=<span class="c-str">"high"</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;style</span> <span class="c-attr">id</span>=<span class="c-str">"turbo-critical-css"</span><span class="c-tag">&gt;</span>.hero{display:grid;min-height:72vh}<span class="c-tag">&lt;/style&gt;</span>
+<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"preload"</span> <span class="c-attr">as</span>=<span class="c-str">"style"</span> <span class="c-attr">href</span>=<span class="c-str">"/theme.css"</span> <span class="c-attr">onload</span>=<span class="c-str">"this.rel='stylesheet'"</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;script</span> <span class="c-attr">type</span>=<span class="c-str">"turbo/delayed"</span> <span class="c-attr">data-turbo-src</span>=<span class="c-str">"/analytics.js"</span><span class="c-tag">&gt;&lt;/script&gt;</span></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TAB 3: MULTILINGUAL FR / EN / DE MATRIX ───────────────── -->
+    <section id="panel-multilingual" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">MultilingualRouter · Hreflang &amp; Locale Edge Cache</div>
+          <h1 class="section-title">FR / EN / DE Routing, Hreflang Validation &amp; Parity Matrix</h1>
+        </div>
+        <div class="status-chip">
+          <span class="pulse-dot"></span> 94.4% Translation Parity · x-default Verified
+        </div>
+      </div>
+
+      <div class="locale-cards">
+        <div class="card locale-card">
+          <div class="locale-head">
+            <div class="locale-flag">Français <span class="locale-code">fr-FR</span></div>
+            <span class="valid-pill">x-default</span>
+          </div>
+          <div class="card-meta">Edge PoP: Paris (CDG) · Tag: <strong>locale:fr</strong></div>
+          <div class="locale-stats">
+            <div><div class="l-stat-val" style="color:#059669">99.1%</div><div class="l-stat-lbl">Hit Ratio</div></div>
+            <div><div class="l-stat-val">38ms</div><div class="l-stat-lbl">Median TTFB</div></div>
+            <div><div class="l-stat-val">6 / 6</div><div class="l-stat-lbl">Routes Ready</div></div>
+          </div>
+        </div>
+
+        <div class="card locale-card">
+          <div class="locale-head">
+            <div class="locale-flag">English <span class="locale-code">en-US</span></div>
+            <span class="valid-pill">100% Parity</span>
+          </div>
+          <div class="card-meta">Edge PoP: London (LHR) · Tag: <strong>locale:en</strong></div>
+          <div class="locale-stats">
+            <div><div class="l-stat-val" style="color:#059669">98.3%</div><div class="l-stat-lbl">Hit Ratio</div></div>
+            <div><div class="l-stat-val">44ms</div><div class="l-stat-lbl">Median TTFB</div></div>
+            <div><div class="l-stat-val">6 / 6</div><div class="l-stat-lbl">Routes Ready</div></div>
+          </div>
+        </div>
+
+        <div class="card locale-card">
+          <div class="locale-head">
+            <div class="locale-flag">Deutsch <span class="locale-code">de-DE</span></div>
+            <span class="valid-pill is-missing">1 Pending</span>
+          </div>
+          <div class="card-meta">Edge PoP: Frankfurt (FRA) · Tag: <strong>locale:de</strong></div>
+          <div class="locale-stats">
+            <div><div class="l-stat-val" style="color:#059669">97.8%</div><div class="l-stat-lbl">Hit Ratio</div></div>
+            <div><div class="l-stat-val">41ms</div><div class="l-stat-lbl">Median TTFB</div></div>
+            <div><div class="l-stat-val">5 / 6</div><div class="l-stat-lbl">Routes Ready</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="i18n-split">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Localized Route &amp; Hreflang Parity Matrix</h2>
+              <div class="card-meta">Click any row to inspect generated &lt;head&gt; canonical &amp; hreflang tags</div>
+            </div>
+            <span class="version-pill">REST /turbo/v1/i18n/audit</span>
+          </div>
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Route</th>
+                <th>FR (/fr/)</th>
+                <th>EN (/en/)</th>
+                <th>DE (/de/)</th>
+                <th>Validation</th>
+              </tr>
+            </thead>
+            <tbody id="i18n-matrix-body"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Live &lt;head&gt; Hreflang &amp; Canonical Output</h2>
+              <div class="card-meta">MultilingualRouter::renderHeadLinks()</div>
+            </div>
+          </div>
+          <pre id="hreflang-code-preview" class="code-block" style="min-height:175px;"></pre>
+          <div style="margin-top:14px;padding:12px 14px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;color:#475569;">
+            <strong>Cache Isolation Guarantee:</strong> Every localized URL automatically receives its own
+            <code>locale:{code}</code> surrogate key alongside its post tag (e.g. <code>post:42 locale:fr</code>),
+            allowing editors to purge a single French page without warming German or English edge nodes.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="../assets/js/perf-lab.js"></script>
+</body>
+</html>

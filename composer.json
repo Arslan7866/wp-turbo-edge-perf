@@ -1,0 +1,23 @@
+{
+  "name": "arslan7866/wp-turbo-edge-perf",
+  "description": "WordPress Core Web Vitals optimizer, tag-based edge caching & FR/EN/DE multilingual routing engine.",
+  "type": "wordpress-plugin",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Arsalan Akram",
+      "email": "arslannakram786@gmail.com"
+    }
+  ],
+  "require": {
+    "php": ">=8.2"
+  },
+  "autoload": {
+    "psr-4": {
+      "TurboEdgePerf\\": "src/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/run-tests.php"
+  }
+}
